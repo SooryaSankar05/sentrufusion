@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Database images/training data
+dataset*/
+
+# Generated output
+output/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Virtual env
+venv/
+.venv/
+env/
