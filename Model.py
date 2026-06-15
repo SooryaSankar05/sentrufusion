@@ -1,11 +1,14 @@
+"""DeePixBiS model definition for pixel-wise binary supervision."""
+
 import torch
-from torch import nn
 import torch.nn.functional as F
+from torch import nn
 from torchvision import models
-# import torch.sigmoid as sigmoid
 
 
 class DeePixBiS(nn.Module):
+    """DenseNet-based architecture for face anti-spoofing detection."""
+
     def __init__(self, pretrained=True):
         super().__init__()
         dense = models.densenet161(pretrained=pretrained)
@@ -18,7 +21,6 @@ class DeePixBiS(nn.Module):
         enc = self.enc(x)
         dec = self.dec(enc)
         out_map = F.sigmoid(dec)
-        # print(out_map.shape)
         out = self.linear(out_map.view(-1, 14 * 14))
         out = F.sigmoid(out)
         out = torch.flatten(out)

@@ -1,21 +1,33 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
+*.py[cod]
+*$py.class
 *.pyc
+*.pyo
+*.pyd
 
-# Database images/training data
-dataset*/
-
-# Generated output
-output/
-
-# Environment
+# Environment variables
 .env
 
-# IDE
+# IDE / editor
 .vscode/
 .idea/
 
-# Virtual env
+# Virtual environments
 venv/
 .venv/
 env/
+
+# Generated runtime output
+output/
+*.log
+
+# Training data (collected locally per user)
+dataset/
+
+# Test cache
+.pytest_cache/
+
+# OS files
+Thumbs.db
+.DS_Store
